@@ -1,0 +1,76 @@
+# Joshua Budget — App Overview
+
+## What It Is
+
+Joshua Budget is a **personal monthly budget tracker** that runs entirely in your browser — no account, no server, no subscription. Your data lives on your own device in browser storage and goes nowhere else. It's fast, private, and free.
+
+---
+
+## Feature List
+
+### Core Budget Management
+- **Five spending categories** — Income, Bills, Expenses, Savings, and Debt — covering the full shape of a personal budget
+- **Planned vs. Actual tracking** per line item — enter what you budgeted, then fill in what you actually spent
+- **Unlimited line items** per category — paycheck, side gig, rent, Netflix, car payment — add as many rows as your life requires
+- **Inline editing** — double-click any label or amount to edit it in place; press Enter or click away to save. No modal dialogs, no context menus.
+- **Per-row delete** — hover a row to reveal the trash button; one click removes it
+
+### Month-by-Month History
+- **Month picker** — navigate backward and forward one month at a time with arrow buttons; each month is a completely independent budget
+- **Persistent storage** — data is saved to localStorage automatically on every keystroke; closing the tab and coming back shows exactly what you left
+
+### At-a-Glance Summaries
+- **Five summary cards** across the top — each shows the actual total for that category, how much was planned, and whether you're over or under
+- **Financial Overview table** — a single consolidated view of all five categories side-by-side with a Planned, Actual, and Difference column; the Remaining row at the bottom shows your net cash position in green (under) or red (over)
+- **Progress bars** on every line item — color-coded green → yellow → red as spending approaches and exceeds the planned amount (thresholds: <75% purple, 75–90% yellow, >90% red)
+
+### Visual Charts
+- **Amount Left doughnut** — shows how your actual income is sliced up across Bills, Expenses, Savings, Debt, and what's left; the remaining dollar amount is printed in the center in green or red
+- **Planned vs. Actual bar chart** — side-by-side bars for all five categories so you can instantly see where reality diverged from the plan
+- **Spending Breakdown pie chart** — shows your actual outgoing spend (Bills + Expenses + Savings + Debt) as proportional slices
+
+### Data Portability
+- **Export** — one click downloads your entire budget history as a dated .json file (joshua-budget-YYYY-MM-DD.json)
+- **Import** — upload any previously exported file to restore your full history on a new device or after clearing the browser
+
+### Polish
+- Responsive layout — works cleanly from mobile up to wide desktop (1–5 column grid depending on screen width)
+- Lavender color theme throughout; category colors are consistent across cards, tables, progress bars, and all three charts
+
+---
+
+## Pending Features — Recommended to the Author
+
+### High Value / Near-Term
+
+1. **Copy previous month** — a "Copy from [Month]" button that pre-fills planned amounts from the prior month. The most tedious part of monthly budgeting is re-entering the same recurring items from scratch.
+
+2. **Currency settings UI** — the data model already stores currency and currencySymbol in settings, but there's no way to change them in the app. A simple dropdown in a settings panel would unlock this.
+
+3. **Recurring items** — let a line item be flagged as recurring so it automatically carries over to every new month (Bills and Debt are almost always recurring).
+
+4. **Negative remaining indicator** — when remaining.actual goes negative, the doughnut chart currently clamps it to zero and the slice disappears. A visual "over budget" state (red ring, warning label) would make the danger obvious.
+
+5. **Keyboard navigation** — Tab between fields within a row, Enter to move to the next row. Power users entering a full month's data currently have to reach for the mouse constantly.
+
+### Medium-Term
+
+6. **Year-to-date summary view** — aggregate all months in the current year into a single rolled-up table: total income, total spent per category, net savings rate. A huge win for annual review.
+
+7. **Notes / memo field** per line item — a small text field to capture "charged twice — disputing" or "annual renewal" next to any amount.
+
+8. **Multi-currency support** — the architecture already stores a currency code per store; surfacing it fully would make the app useful for international users or anyone managing foreign accounts.
+
+9. **Undo / redo** — accidental deletes and fat-fingered amounts are the main frustration with inline editing. A simple undo stack (even limited to 10 steps) would remove a lot of anxiety.
+
+10. **PWA / offline install** — the app is already fully client-side with no network dependency. Adding a Web App Manifest and service worker would let users install it to their home screen and use it like a native app.
+
+### Longer-Term
+
+11. **Chart drill-through** — clicking a slice in the pie or a bar in the bar chart should scroll to and highlight the corresponding category table.
+
+12. **Budget goals / targets** — allow a savings rate goal (e.g., "save 20% of income") and surface progress toward it prominently.
+
+13. **CSV import** — import transactions from a bank export to auto-populate actual amounts, rather than entering them manually.
+
+14. **Optional cloud sync** — even a simple "sync via a self-hosted JSON endpoint" option would let users share data across devices without sacrificing the privacy-first design philosophy.
