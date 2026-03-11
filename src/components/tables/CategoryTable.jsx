@@ -16,7 +16,7 @@ export default function CategoryTable({
   const totalActual = sumActual(items)
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-lavender-100 overflow-hidden">
+    <div data-testid={`category-${categoryKey}`} className="bg-white rounded-xl shadow-sm border border-lavender-100 overflow-hidden">
       {/* Header */}
       <div
         className="px-4 py-3 flex items-center justify-between"
